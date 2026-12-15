@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grocery Stock Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🛒 Grocery Stock Manager</h1>
+    <p>Inventory &amp; Daily Sales Tracker</p>
+  </header>
+
+  <main class="container">
+    <!-- Summary Dashboard -->
+    <section class="stats-grid" aria-label="Summary Dashboard">
+      <div class="stat-card">
+        <span>Total Products</span>
+        <h2 id="total-products">0</h2>
+      </div>
+      <div class="stat-card warning">
+        <span>Low Stock Items</span>
+        <h2 id="low-stock-count">0</h2>
+      </div>
+      <div class="stat-card success">
+        <span>Today's Sales</span>
+        <h2 id="today-sales">₱0.00</h2>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" aria-label="Main Navigation">
+      <button type="button" class="tab-btn active" data-tab="pos">Cashier / POS</button>
+      <button type="button" class="tab-btn" data-tab="inventory">Inventory</button>
+      <button type="button" class="tab-btn" data-tab="history">Sales History</button>
+    </nav>
+
+    <!-- TAB 1: POS / CASHIER -->
+    <section id="pos-tab" class="tab-content active">
+      <div class="card">
+        <h3>Add Items to Customer Cart</h3>
+        <form id="add-to-cart-form">
+          <label for="pos-search">Search Product</label>
+          <input type="search" id="pos-search" placeholder="Type item name or category (e.g. pancit, coke)..." />
+
+          <label for="sale-product">Select Grocery Item</label>
+          <select id="sale-product" required>
+            <option value="">-- Choose Product --</option>
+          </select>
+
+          <div class="row align-end">
+            <div class="field-grow">
+              <label for="sale-qty">Quantity</label>
+              <input type="number" id="sale-qty" min="1" value="1" required />
+            </div>
+            <div class="subtotal-box">
+              <span>Item Subtotal</span>
+              <strong id="item-subtotal">₱0.00</strong>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-secondary">+ Add to Cart</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="list-header">
+          <h3>Current Cart (<span id="cart-count">0</span> items)</h3>
+          <button type="button" id="clear-cart-btn" class="btn-danger-sm">Clear Cart</button>
+        </div>
+
+        <div id="cart-list" class="item-list"></div>
+
+        <form id="checkout-form" class="checkout-section">
+          <div class="price-preview">
+            Grand Total: <strong id="grand-total">₱0.00</strong>
+          </div>
+
+          <label for="cash-received">Cash Received (₱) <span class="req">*</span></label>
+          <input type="number" id="cash-received" step="0.01" min="0.01" placeholder="Enter customer's cash (e.g. 1000)" required />
+
+          <div id="change-box" class="change-preview">
+            Change (Sukli): <strong id="sale-change">₱0.00</strong>
+          </div>
+
+          <button type="submit" id="complete-sale-btn" class="btn-primary">Complete Sale</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 2: INVENTORY MANAGEMENT -->
+    <section id="inventory-tab" class="tab-content">
+      <div class="card">
+        <h3>Add New Grocery Item</h3>
+        <form id="product-form">
+          <input type="text" id="prod-name" placeholder="Item Name (e.g., Lucky Me Pancit Canton)" required />
+
+          <select id="prod-category" required>
+            <option value="Canned & Noodles">Canned &amp; Noodles</option>
+            <option value="Beverages">Beverages</option>
+            <option value="Snacks & Biscuits">Snacks &amp; Biscuits</option>
+            <option value="Condiments & Cooking">Condiments &amp; Cooking</option>
+            <option value="Toiletries & Household">Toiletries &amp; Household</option>
+            <option value="Others">Others</option>
+          </select>
+
+          <div class="row">
+            <input type="number" id="prod-price" placeholder="Selling Price (₱)" step="0.01" min="0" required />
+            <input type="number" id="prod-stock" placeholder="Initial Stock" min="0" required />
+          </div>
+
+          <button type="submit" class="btn-primary">+ Add Item</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="list-header">
+          <h3>Stock List</h3>
+          <input type="search" id="search-input" placeholder="Search item..." />
+        </div>
+        <div id="inventory-list" class="item-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SALES HISTORY -->
+    <section id="history-tab" class="tab-content">
+      <div class="card">
+        <div class="list-header">
+          <h3>Recent Transactions</h3>
+          <button type="button" id="clear-history-btn" class="btn-danger-sm">Clear</button>
+        </div>
+        <div id="sales-list" class="item-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
